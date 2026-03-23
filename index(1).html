@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deep | Copywriter & Content Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f7f3ec;
+    --accent: #c0392b;
+    --muted: #7a6f62;
+    --border: #ddd5c5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247,243,236,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: -2%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(10rem, 22vw, 22rem);
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(26,18,8,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    from { transform: translateY(-50%) translateX(0); }
+    to   { transform: translateY(-50%) translateX(-3%); }
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 1.05;
+    font-weight: 700;
+    max-width: 14ch;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.solid { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+  .btn.solid:hover { background: #a93226; border-color: #a93226; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-text p { color: var(--muted); margin-bottom: 1rem; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat {
+    border-top: 2px solid var(--accent);
+    padding-top: 1rem;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SERVICES ── */
+  #services { border-top: 1px solid var(--border); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.4);
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── WORK ── */
+  #work { border-top: 1px solid var(--border); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+
+  .work-item {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+
+  .work-item:hover { background: rgba(192,57,43,0.04); }
+
+  .work-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .work-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .work-item p { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── TESTIMONIAL ── */
+  #testimonial {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 2rem auto;
+    color: var(--ink);
+  }
+
+  cite {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    font-style: normal;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  #contact h2 { margin: 0 auto 1rem; max-width: 12ch; }
+
+  #contact p { color: var(--muted); max-width: 420px; margin: 0 auto 2.5rem; }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Deep</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-bg-text">COPY</div>
+  <p class="hero-label">Copywriter &amp; Content Strategist · Mumbai</p>
+  <h1>Words that <em>move</em> people to act</h1>
+  <p class="hero-sub">I craft persuasive, brand-aligned copy for e-commerce, B2B, EdTech, and lifestyle brands — from punchy ad copy to long-form content that converts.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn solid">View My Work</a>
+    <a href="#contact" class="btn">Get in Touch</a>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <h2>Clarity is the most underrated superpower in writing.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Deep, a Mumbai-based freelance copywriter and content strategist with 2+ years of experience helping brands across e-commerce, B2B, and lifestyle niches tell better stories and drive real results.</p>
+      <p>My approach is research-first: I dig into your audience, your competitors, and your brand before I write a single line. The result is copy that sounds less like marketing — and more like exactly what your reader needed to hear.</p>
+      <p>Beyond writing, I bring a background in data analysis and SEO, which means I don't just write well — I write strategically.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Niches Mastered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Cups of Coffee</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Deadline Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I Do</p>
+  <h2>Copy for every stage of the funnel.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Website Copy</h3>
+      <p>Homepage, about, product, and landing pages that communicate your value clearly and convert visitors into customers.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Email Campaigns</h3>
+      <p>Subject lines that get opened. Bodies that get read. CTAs that get clicked. Full sequences or one-off campaigns.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>SEO Content</h3>
+      <p>Blog posts and articles that rank on Google and are actually worth reading — strategy, research, and writing all in one.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>Social Media Copy</h3>
+      <p>Platform-native copy for Instagram, LinkedIn, and beyond — captions, ads, and campaign copy that fits the feed.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3>Brand Voice</h3>
+      <p>Voice and tone guidelines so your whole team writes with consistency — and your brand sounds unmistakably like itself.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3>Ad Copy</h3>
+      <p>Short-form copy for Google, Meta, and display ads. Hook → benefit → CTA, crafted to stop the scroll and earn the click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label">Selected Work</p>
+  <h2>Copy that's done the job.</h2>
+  <div class="work-grid">
+    <div class="work-item">
+      <span class="work-tag">E-commerce</span>
+      <h3>Product Page Rewrite</h3>
+      <p>Rewrote a skincare brand's product descriptions to lead with benefits and sensory language, shifting from feature-heavy specs to story-driven copy.</p>
+    </div>
+    <div class="work-item">
+      <span class="work-tag">B2B · SaaS</span>
+      <h3>Email Nurture Sequence</h3>
+      <p>Developed a 6-part onboarding email sequence for a B2B SaaS client, improving trial-to-paid conversion through value-led storytelling.</p>
+    </div>
+    <div class="work-item">
+      <span class="work-tag">Lifestyle · Blog</span>
+      <h3>SEO Content Strategy</h3>
+      <p>Researched and wrote a series of long-form blog posts for a lifestyle brand targeting high-intent keywords in the wellness space.</p>
+    </div>
+    <div class="work-item">
+      <span class="work-tag">Brand Voice</span>
+      <h3>Tone of Voice Guidelines</h3>
+      <p>Created a full brand voice document for a D2C brand — including do/don't examples, vocabulary choices, and platform-specific guidance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <p class="section-label">Kind Words</p>
+  <blockquote>"Deep has a rare ability to make complex ideas feel simple and compelling. Our open rates improved noticeably after just one campaign refresh."</blockquote>
+  <cite>— Marketing Manager, B2B Client</cite>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Work Together</p>
+  <h2>Got a project in mind?</h2>
+  <p>Whether you need a full content strategy or a single killer landing page, I'd love to hear about it. Let's talk.</p>
+  <div class="contact-links">
+    <a href="mailto:deepsinghb2009@gmail.com" class="btn solid">Email Me</a>
+    <a href="https://www.linkedin.com/in/deep-singh-669b0331b" class="btn" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Deep · Copywriter &amp; Content Strategist · Mumb
